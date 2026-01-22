@@ -1,3 +1,4 @@
+using System;
 using IdleTowerDefense.Game.Core;
 using IdleTowerDefense.Game.Entities.Enemies;
 using IdleTowerDefense.Game.Entities.Projectiles;
@@ -15,13 +16,45 @@ namespace IdleTowerDefense.Game.Combat
             _crit = crit;
         }
 
-        public void ApplyProjectileHit(Enemy enemy, Projectile projectile, RunContext context)
+        public bool ApplyProjectileHit(Enemy enemy, Projectile projectile, RunContext context)
         {
-            float baseDamage = _damage.CalculateBaseDamage(projectile.Damage.Amount, 1.0f);
-            bool isCrit = projectile.Damage.CanCrit && _crit.RollCrit(context.World.PlayerTower.Stats.CritChance, context.Random.NextFloat());
-            float finalDamage = _crit.ApplyCrit(baseDamage, isCrit, context.World.PlayerTower.Stats.CritRatio);
+            var result = ApplyDamage(enemy, projectile.Damage.Amount, projectile.Damage.CanCrit, context);
+            return result.IsCrit;
+        }
+
+        public HitResult ApplyDamage(Enemy enemy, float baseAmount, bool canCrit, RunContext context)
+        {
+            float baseDamage = _damage.CalculateBaseDamage(baseAmount, 1.0f);
+            var stats = context.World.PlayerTower.Stats;
+            if (stats.ExecuteBonusDamage > 0.0f && enemy.CurrentHealth / enemy.Stats.MaxHealth <= 0.3f)
+            {
+                baseDamage *= 1.0f + stats.ExecuteBonusDamage;
+            }
+
+            float effectiveDefense = enemy.Stats.Defense;
+            if (stats.ArmorPiercePercent > 0.0f)
+            {
+                effectiveDefense *= Math.Max(0.0f, 1.0f - stats.ArmorPiercePercent);
+            }
+
+            bool isCrit = canCrit && _crit.RollCrit(stats.CritChance, context.Random.NextFloat());
+            float finalDamage = _crit.ApplyCrit(baseDamage, isCrit, stats.CritRatio);
+            finalDamage = Math.Max(0.0f, finalDamage - effectiveDefense);
 
             enemy.CurrentHealth -= finalDamage;
+            return new HitResult(isCrit, finalDamage);
+        }
+
+        public readonly struct HitResult
+        {
+            public bool IsCrit { get; }
+            public float Damage { get; }
+
+            public HitResult(bool isCrit, float damage)
+            {
+                IsCrit = isCrit;
+                Damage = damage;
+            }
         }
     }
 }

@@ -10,14 +10,16 @@ namespace IdleTowerDefense.Game.Entities.Projectiles
         public Vector2 Direction { get; }
         public float Speed { get; }
         public DamagePayload Damage { get; }
+        public bool IsCannon { get; }
 
-        public Projectile(EntityId id, Vector2 position, Vector2 direction, float speed, float damage)
+        public Projectile(EntityId id, Vector2 position, Vector2 direction, float speed, float damage, bool isCannon)
         {
             Id = id;
             Position = position;
             Direction = direction;
             Speed = speed;
             Damage = new DamagePayload(damage, true);
+            IsCannon = isCannon;
         }
     }
 }

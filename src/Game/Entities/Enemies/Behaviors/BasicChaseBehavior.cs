@@ -9,7 +9,7 @@ namespace IdleTowerDefense.Game.Entities.Enemies.Behaviors
         {
             var target = context.World.PlayerTower.Position;
             var direction = (target - enemy.Position).Normalized();
-            enemy.Position += direction * enemy.Stats.MoveSpeed * dt;
+            enemy.Position += direction * enemy.GetMoveSpeed() * dt;
         }
     }
 }

@@ -15,10 +15,10 @@ namespace IdleTowerDefense.Game.Entities.Player
             _cooldown -= dt;
         }
 
-        public Projectile Fire(EntityId id, Vector2 position, Vector2 direction, float projectileSpeed, float damage, float fireRate)
+        public Projectile Fire(EntityId id, Vector2 position, Vector2 direction, float projectileSpeed, float damage, float fireRate, bool isCannon)
         {
             _cooldown = 1.0f / (fireRate < 0.1f ? 0.1f : fireRate);
-            return new Projectile(id, position, direction, projectileSpeed, damage);
+            return new Projectile(id, position, direction, projectileSpeed, damage, isCannon);
         }
     }
 }

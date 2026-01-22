@@ -59,7 +59,7 @@ namespace IdleTowerDefense.Game.Waves
 
             int index = random.NextInt(0, world.SpawnPoints.Count);
             var spawn = world.SpawnPoints[index];
-            var enemy = _factory.Create(new EntityId(world.Enemies.Count + 1), spawn.Position, _current.EnemyArchetypeId);
+            var enemy = _factory.Create(new EntityId(world.Enemies.Count + 1), spawn.Position, _current.EnemyArchetypeId, random);
             world.Enemies.Add(enemy);
         }
     }

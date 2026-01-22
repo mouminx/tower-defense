@@ -14,6 +14,7 @@ namespace IdleTowerDefense.Game.World
         public PlayerTower PlayerTower { get; }
         public List<Enemy> Enemies { get; }
         public List<Projectile> Projectiles { get; }
+        public List<Projectile> EnemyProjectiles { get; }
 
         public World(WorldBounds bounds, Path path, PlayerTower playerTower)
         {
@@ -23,6 +24,7 @@ namespace IdleTowerDefense.Game.World
             SpawnPoints = new List<SpawnPoint>();
             Enemies = new List<Enemy>();
             Projectiles = new List<Projectile>();
+            EnemyProjectiles = new List<Projectile>();
         }
     }
 }

@@ -13,3 +13,20 @@
 
 #---------------------------------- Content ---------------------------------#
 
+#begin Shaders/BloomExtract.fx
+/importer:EffectImporter
+/processor:EffectProcessor
+/build:Shaders/BloomExtract.fx
+#end
+
+#begin Shaders/BloomBlur.fx
+/importer:EffectImporter
+/processor:EffectProcessor
+/build:Shaders/BloomBlur.fx
+#end
+
+#begin Shaders/BloomCombine.fx
+/importer:EffectImporter
+/processor:EffectProcessor
+/build:Shaders/BloomCombine.fx
+#end

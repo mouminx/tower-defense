@@ -21,11 +21,11 @@ namespace IdleTowerDefense.Game.Entities.Enemies.Behaviors
 
             if (distSq > desired)
             {
-                enemy.Position += toTarget.Normalized() * enemy.Stats.MoveSpeed * dt;
+                enemy.Position += toTarget.Normalized() * enemy.GetMoveSpeed() * dt;
             }
             else if (distSq < desired * 0.8f)
             {
-                enemy.Position -= toTarget.Normalized() * enemy.Stats.MoveSpeed * dt;
+                enemy.Position -= toTarget.Normalized() * enemy.GetMoveSpeed() * dt;
             }
         }
     }
